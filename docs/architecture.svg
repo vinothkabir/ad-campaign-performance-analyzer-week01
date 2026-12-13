@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title description">
+  <title id="title">Pragzee Fit campaign performance — high-level architecture</title>
+  <desc id="description">A local CSV or Streamlit upload is validated with Python and Pydantic. Pandas and NumPy derive campaign values. Streamlit applies date, platform, audience and goal filters before totals and ratios are calculated. All four dashboard views use those filtered results.</desc>
+  <style>
+    text { font-family: Helvetica, Arial, sans-serif; fill:#142e43 }
+    .heading { font-size:42px; font-weight:bold; letter-spacing:-1px }
+    .label { font-size:15px; font-weight:bold; letter-spacing:2px; fill:#006d67 }
+    .title { font-size:25px; font-weight:bold }
+    .body { font-size:20px; fill:#40586b }
+    .small { font-size:18px; fill:#40586b }
+    .card { fill:white; stroke:#c9d9df; stroke-width:1.5 }
+    .link { stroke:#24857e; stroke-width:3; fill:none; stroke-linejoin:round }
+    .arrow { fill:#24857e }
+    .icon { fill:none; stroke:#006d67; stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <rect width="1440" height="940" fill="#f3f7f8"/>
+  <rect width="1440" height="133" fill="#103b34"/>
+  <text x="52" y="44" class="label" style="fill:#75e3cf">HIGH-LEVEL ARCHITECTURE</text>
+  <text x="50" y="98" class="heading" style="fill:white">Pragzee Fit campaign performance</text>
+  <text x="1388" y="55" class="body" text-anchor="end" style="fill:white">Python · Streamlit</text>
+  <text x="1388" y="91" class="small" text-anchor="end" style="fill:#bbd9df">Single application · In-memory data</text>
+
+  <!-- The source moves left to right, then down into the shared query. -->
+  <rect class="card" x="50" y="176" width="364" height="210" rx="16"/>
+  <text class="label" x="76" y="214">01  /  INPUT</text>
+  <text class="title" x="76" y="257">Campaign CSV</text>
+  <text class="body" x="76" y="294">Local file or Streamlit upload</text>
+  <text class="body" x="76" y="329">One row per ID and date</text>
+  <text class="small" x="76" y="361">Facebook · Instagram · Pinterest · X</text>
+  <path class="link" d="M414 281 H457"/><path class="arrow" d="M454 274 L466 281 L454 288Z"/>
+
+  <rect class="card" x="468" y="176" width="392" height="210" rx="16"/>
+  <text class="label" x="494" y="214">02  /  PYTHON CSV + PYDANTIC</text>
+  <text class="title" x="494" y="257">Parse and validate</text>
+  <text class="body" x="494" y="294">Parse dates, counts and rates.</text>
+  <text class="body" x="494" y="329">Check fields and ID/date pairs.</text>
+  <text class="body" x="494" y="361">Flag errors and map Twitter to X.</text>
+  <path class="link" d="M860 281 H903"/><path class="arrow" d="M900 274 L912 281 L900 288Z"/>
+
+  <rect class="card" x="914" y="176" width="476" height="210" rx="16"/>
+  <text class="label" x="940" y="214">03  /  PANDAS + NUMPY</text>
+  <text class="title" x="940" y="257">Derive campaign values</text>
+  <text class="body" x="940" y="294">Spend = acquisition cost</text>
+  <text class="body" x="940" y="329">Conversions ≈ clicks × conversion rate</text>
+  <text class="body" x="940" y="361">Revenue = spend × (1 + net ROI)</text>
+
+  <path class="link" d="M1152 386 V427"/><path class="arrow" d="M1145 424 L1152 436 L1159 424Z"/>
+  <rect x="50" y="438" width="480" height="161" rx="16" fill="#dff3ee" stroke="#a8d6cb"/>
+  <text class="label" x="76" y="475">04  /  STREAMLIT CONTROLS</text>
+  <text class="title" x="76" y="514">Global filters</text>
+  <text class="body" x="76" y="549">Date range · Platform · Audience</text>
+  <text class="body" x="76" y="578">Campaign goal</text>
+  <path class="link" d="M530 519 H587"/><path class="arrow" d="M584 512 L596 519 L584 526Z"/>
+  <rect x="598" y="438" width="792" height="161" rx="16" fill="#124d41"/>
+  <text class="label" x="624" y="475" style="fill:#75e3cf">05  /  SHARED ANALYTICS</text>
+  <text class="title" x="624" y="514" style="fill:white">Filter rows, then calculate metrics</text>
+  <text class="body" x="624" y="549" style="fill:#e7f2f4">Totals for spend, clicks, conversions and revenue</text>
+  <text class="body" x="624" y="578" style="fill:#e7f2f4">CTR, CPC, CPA, conversion rate and ROI from those totals</text>
+
+  <path class="link" d="M994 599 V650 M209 690 V650 H1231 V690 M550 650 V690 M890 650 V690"/>
+  <circle cx="994" cy="650" r="5" class="arrow"/>
+  <path class="arrow" d="M202 688 l7 12 7 -12Z M543 688 l7 12 7 -12Z M883 688 l7 12 7 -12Z M1224 688 l7 12 7 -12Z"/>
+  <text class="label" x="50" y="633">STREAMLIT VIEWS  /  PLOTLY CHARTS</text>
+
+  <rect class="card" x="50" y="702" width="318" height="194" rx="16"/>
+  <path class="icon" d="M77 736 h12 v11 h-12Z M97 736 h12 v11 h-12Z M77 755 h12 v11 h-12Z M97 755 h12 v11 h-12Z"/>
+  <text class="title" x="76" y="805">Overview</text>
+  <text class="body" x="76" y="842">KPIs, trends, spend share</text>
+  <text class="body" x="76" y="871">and campaign rankings</text>
+  <rect class="card" x="391" y="702" width="318" height="194" rx="16"/>
+  <path class="icon" d="M418 734 v32 h34 M425 740 h25 M425 749 h13 M425 758 h19"/>
+  <text class="title" x="417" y="805">Platform Comparison</text>
+  <text class="body" x="417" y="842">Rankings, spend, revenue,</text>
+  <text class="body" x="417" y="871">funnels and heatmap</text>
+  <rect class="card" x="731" y="702" width="318" height="194" rx="16"/>
+  <circle class="icon" cx="771" cy="748" r="13"/>
+  <path class="icon" d="M781 758 l10 10"/>
+  <text class="title" x="757" y="805">Campaign Details</text>
+  <text class="body" x="757" y="842">Search, sort, export and</text>
+  <text class="body" x="757" y="871">explore campaign history</text>
+  <rect class="card" x="1072" y="702" width="318" height="194" rx="16"/>
+  <path class="icon" d="M1099 735 v31 h35 M1105 755 l8 -10 8 6 12 -16"/>
+  <text class="title" x="1098" y="805">Time Series</text>
+  <text class="body" x="1098" y="842">Daily, weekly or monthly</text>
+  <text class="body" x="1098" y="871">trends by metric</text>
+</svg>

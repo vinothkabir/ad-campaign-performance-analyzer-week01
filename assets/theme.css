@@ -1,0 +1,44 @@
+:root { --fitness-photo: url("data:image/jpeg;base64,PHOTO_DATA"); }
+[data-testid="stAppViewContainer"] { background: #f3f8f6; }
+[data-testid="stMain"]::before {
+    content:""; position:fixed; inset:-30px; pointer-events:none;
+    background: var(--fitness-photo) center / cover no-repeat;
+    opacity:0.095; filter:blur(14px);
+}
+[data-testid="stHeader"] { background:rgba(246,250,248,.85); backdrop-filter:blur(12px); }
+[data-testid="stSidebar"] { background:#fcfefd; border-right:1px solid #dce9e3; }
+[data-testid="stSidebarUserContent"] { padding-top:1rem; }
+[data-testid="stMainBlockContainer"] {
+    padding:4.5rem clamp(1.2rem,3vw,3.5rem) 3rem; max-width:1680px;
+}
+.pf-hero {
+    background:linear-gradient(95deg,#e3f6eb 0%,rgba(230,247,237,.86) 35%,transparent 68%),
+               var(--fitness-photo) center 62% / cover no-repeat;
+    border-radius:18px; border:1px solid #d0e4d9; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:1.3rem clamp(1.25rem,3vw,2.6rem); min-height:145px;
+}
+.pf-brand { display:flex; align-items:center; gap:.55rem; font:italic 900 1.45rem Arial,sans-serif;
+    color:#103d36; letter-spacing:-1.1px; }
+.pf-brand em { color:#008568; }
+.pf-hero h1 { color:#103b34; letter-spacing:-.04em; padding:.55rem 0 0;
+    font-size:clamp(1.65rem,2.45vw,2.6rem); line-height:1.14; }
+[data-testid="stMetric"], div[class*="st-key-panel_"], [data-testid="stExpander"] {
+    background:rgba(255,255,255,.97); border-radius:14px; border-color:#dae9e2;
+    box-shadow:0 3px 8px rgba(20,66,49,.035);
+}
+[data-testid="stMetric"] { padding: .8rem 1rem; }
+[data-testid="stMetricValue"] { font-size:clamp(1.26rem,1.84vw,2rem); font-weight:650;
+    color:#113e36; letter-spacing:-.04em; }
+[data-testid="stMetricLabel"] p { color:#45615a; font-size:.9rem; }
+[data-testid="stCaptionContainer"] p { color:#49655d; }
+div[class*="st-key-panel_"] h3 { font-size:1.15rem; padding:0; color:#173e38; }
+[data-baseweb="tab-list"] { gap:1.6rem; }
+[data-baseweb="tab"] p { font-size:.96rem; font-weight:600; }
+[data-baseweb="tab"][aria-selected="true"] p { color:#006d57; }
+@media (max-width:760px) {
+    .pf-hero {background-position:54% 55%; padding:1.2rem;}
+    .pf-hero h1 {max-width:60%; font-size:1.6rem;}
+    [data-baseweb="tab-list"] {gap:1rem;}
+    [data-testid="stMainBlockContainer"] {padding-inline:1rem;}
+}

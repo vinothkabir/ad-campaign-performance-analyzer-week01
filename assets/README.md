@@ -1,0 +1,5 @@
+The dashboard uses [pragzee-fit.jpg](pragzee-fit.jpg), generated with the built-in image generation tool and saved as JPEG. The app adds the title and background blur in CSS.
+
+## Generation prompt
+
+Photorealistic editorial fitness photography for a very wide 3:1 panoramic web dashboard banner. Wide side-on close-up of a pair of sea green and dark teal hex dumbbells on the mat with a rolled mint exercise mat and folded white sports towel behind them on the right third of the photo, equipment neatly arranged in a bright sunlit modern fitness studio. Frame the recognizable hexagonal dumbbell ends near the horizontal midline at 70 percent across so they will remain visible in an ultra-wide shallow crop. The entire left half is clear pale mint negative space for future HTML titles. Soft bokeh, light airy off-white and sage green background, window light casting soft diagonal long shadows. Fresh premium athletic brand campaign, realistic materials and beautiful shadows. No people, no words, no logos, no numbers, no typography, no watermarks.

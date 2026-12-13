@@ -1,0 +1,5 @@
+Campaign_ID,Target_Audience,Campaign_Goal,Channel_Used,Conversion_Rate,Acquisition_Cost,ROI,Clicks,Impressions,Date,Company
+A1,18-25,Sales,Facebook,12.00%,$420.00,3.2,"4,200","85,000",2024-01-05,Alpha
+A2,26-35,Sales,Twitter,0.25,"$1,000.00",50%,200,"1,000",2024-01-08,Beta
+A3,18-25,Leads,Pinterest,0%,$0.00,0,0,0,2024-02-01,Delta
+A4,18-25,Sales,Instagram,25%,$100.00,-0.5,100,"4,000",2024-02-02,Alpha
